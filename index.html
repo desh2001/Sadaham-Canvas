@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>දහම් සිතුවිල්ල - Post Generator | සිරි සදහම් විහාරය</title>
+  <meta name="description" content="දහම් සිතුවිල්ල post generator - Upload your image and select a dhamma verse to generate a beautiful social media post." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <div class="logo-icon">☸</div>
+          <div class="logo-text">
+            <span class="logo-title">දහම් සිතුවිල්ල</span>
+            <span class="logo-sub">Post Generator</span>
+          </div>
+        </div>
+        <p class="header-tagline">සිරි සදහම් විහාරය</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Controls Panel -->
+      <section class="controls-panel">
+        <h2 class="panel-title">
+          <span class="panel-icon">⚙️</span>
+          Post සැකසුම
+        </h2>
+
+        <!-- Step 1: Background Source -->
+        <div class="control-group">
+          <label class="control-label">
+            <span class="step-badge">01</span>
+            පසුබිම් රූපය
+          </label>
+
+          <!-- Tab switcher -->
+          <div class="bg-tab-switcher">
+            <button class="bg-tab active" id="tabUpload" data-tab="upload">📤 Upload</button>
+            <button class="bg-tab" id="tabAuto" data-tab="auto">🌅 Auto Background</button>
+          </div>
+
+          <!-- Upload panel -->
+          <div id="panelUpload" class="bg-panel">
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageUpload" accept="image/*" hidden />
+              <div class="upload-content" id="uploadContent">
+                <div class="upload-icon">🖼️</div>
+                <p class="upload-title">රූපය මෙතනට ඇදගෙන එන්න</p>
+                <p class="upload-sub">හෝ click කරන්න තෝරාගන්න</p>
+                <p class="upload-hint">JPG, PNG, WEBP - ඕනෑම ප්‍රමාණය</p>
+              </div>
+              <div class="upload-preview" id="uploadPreview" style="display:none;">
+                <img id="previewThumb" src="" alt="Preview" />
+                <button class="change-image-btn" id="changeImageBtn">✏️ වෙනස් කරන්න</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto background panel -->
+          <div id="panelAuto" class="bg-panel" style="display:none;">
+            <p class="auto-bg-hint">බුදු සමිඳු රූපයක් තෝරන්න</p>
+            <div class="auto-bg-grid" id="autoBgGrid"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Select Chapter -->
+        <div class="control-group">
+          <label class="control-label" for="chapterSelect">
+            <span class="step-badge">02</span>
+            වර්ගය තෝරන්න
+          </label>
+          <div class="select-wrapper">
+            <select id="chapterSelect" class="verse-select">
+              <option value="">-- වර්ගය තෝරන්න --</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Step 3: Select Verse -->
+        <div class="control-group">
+          <label class="control-label" for="verseSelect">
+            <span class="step-badge">03</span>
+            ගාථාව / දේශනාව තෝරන්න
+          </label>
+          <div class="select-wrapper">
+            <select id="verseSelect" class="verse-select" disabled>
+              <option value="">-- ගාථාව තෝරන්න --</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="generate-btn" id="generateBtn" disabled>
+          <span class="btn-icon">✨</span>
+          Post හදන්න
+        </button>
+
+        <!-- Download Button -->
+        <button class="download-btn" id="downloadBtn" style="display:none;">
+          <span class="btn-icon">⬇️</span>
+          Download කරන්න
+        </button>
+
+        <!-- Caption Section -->
+        <div class="caption-section" id="captionSection" style="display:none;">
+          <label class="control-label">
+            <span class="btn-icon">📝</span>
+            Social Media Caption
+          </label>
+          <div class="caption-container">
+            <pre id="postCaption"></pre>
+            <button class="copy-btn" id="copyCaptionBtn">
+              <span class="btn-icon">📋</span>
+              Copy Caption
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview Panel -->
+      <section class="preview-panel">
+        <h2 class="panel-title">
+          <span class="panel-icon">👁️</span>
+          Preview
+        </h2>
+        <div class="preview-container">
+          <div class="preview-placeholder" id="previewPlaceholder">
+            <div class="placeholder-icon">☸</div>
+            <p>රූපය සහ ගාථාව තෝරා<br/>"Post හදන්න" click කරන්න</p>
+          </div>
+          <canvas id="postCanvas" style="display:none;"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
